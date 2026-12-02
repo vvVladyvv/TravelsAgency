@@ -5,7 +5,7 @@ from uuid import uuid4
 from app.exceptions.imageExceptions import fileTooLarge, fileFormatNotSupported
 
 
-async def save_image(new_image: UploadFile, older_image: str = None):
+async def save_image(new_image: UploadFile, image_uid, older_image: str = None):
     # Delete the older image file if exists
     if older_image:
         older_image_path = Path("uploads") / older_image
@@ -19,12 +19,12 @@ async def save_image(new_image: UploadFile, older_image: str = None):
         raise fileTooLarge()
 
     #Extract suffix of file and restrict 3 types of suffix
-    extension = Path(new_image.filename).suffix.lower()
+    extension = Path(image_uid).suffix.lower()
     if extension not in [".jpg", ".png", ".jpeg"]:
         raise fileFormatNotSupported()
 
     #Generate file name
-    image_uid = f"{uuid4()}{extension}"
+    
     #Generate path of the file
     file_path = upload_path / image_uid
 

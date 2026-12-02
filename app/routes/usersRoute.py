@@ -78,10 +78,13 @@ async def register_user(username: str = Form(""), age: int = Form(...), email: E
     )
 
     if image != None:
-        image_uid = await save_image(image)
+        prefix = Path(image.filename).suffix.lower()
+        image_uid = f"{uuid.uuid4()}{prefix}"
+        
 
         new_user = add_new_user(new_user, image_uid, db)
         if new_user:
+            await save_image(image, image_uid)
             return {
                 "message": "User created successfully",
                 "data": new_user
