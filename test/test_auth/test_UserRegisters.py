@@ -8,7 +8,7 @@ client = TestClient(app)
 FIXTURES = Path(__file__).parent / "images"
 image_bit = Path(FIXTURES / "user.png").read_bytes()
 #Prepare user data for the test
-data = {"username": "Test", "age": 20, "email": "test@gmail.com", "password": "3980lkj3980lkj"}
+data = {"username": "Tesst", "age": 20, "email": "test@gmail.com", "password": "3980lkj3980lkj"}
 
 def test_user_registration():
     response = client.post("/user/register", data=data,
